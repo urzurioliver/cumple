@@ -19,7 +19,7 @@ app.post('/api/rsvp', wrap(async (req, res) => {
     ON CONFLICT (name_key) DO UPDATE SET status=$3, name=$2, updated_at=now()`, [key(name), name, status]);
   res.json({ ok: true });
 }));
-
+//hey 
 // Krillion: cuanto menos repetida la respuesta (por otras personas), más puntos
 app.post('/api/play', wrap(async (req, res) => {
   const name = cleanName(req.body.name), answers = req.body.answers;
