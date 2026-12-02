@@ -73,7 +73,7 @@ async function rsvp(s){const n=$('rname').value.trim();if(!n){$('rmsg').textCont
  try{const r=await post('/api/rsvp',{name:n,status:s});if(!r.ok)throw 0;
   localStorage.setItem('nombre',n);localStorage.setItem('rsvp',s);$('gname').value=n;
   $('pt').textContent=s==='yes'?'¡confirmado!':'respuesta enviada';
-  $('pm').textContent=s==='yes'?`te esperamos el 12, ${n}.`:`gracias por avisar, ${n}.`;
+  $('pm').textContent=s==='yes'?`te espero el 12, ${n}.`:`gracias por avisar, ${n}.`;
   $('pop').classList.remove('hide');
   $('rmsg').textContent=s==='yes'?'tu respuesta: voy ✓':'tu respuesta: no llego ✓';unlock()}
  catch(e){$('rmsg').textContent='no se pudo guardar, probá de nuevo.'}
