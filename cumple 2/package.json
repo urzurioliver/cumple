@@ -1,0 +1,1 @@
+{"name":"cumple-zuri","version":"1.0.0","main":"api/index.js","scripts":{"start":"node api/index.js"},"dependencies":{"express":"^4.19.2","pg":"^8.12.0"}}

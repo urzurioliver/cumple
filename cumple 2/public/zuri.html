@@ -1,0 +1,14 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>zuri · panel</title>
+<style>body{font-family:system-ui;background:#f6f1ea;margin:0;padding:24px;max-width:480px;margin:auto;color:#222}h1{color:#d6247f}input,button{font:inherit;padding:10px 14px;border-radius:12px;border:2px solid #222}button{background:#ff9a3c;font-weight:700;cursor:pointer}.n{font-size:56px;font-weight:800;color:#d6247f}.col{background:#fff;border:2px solid #222;border-radius:16px;padding:14px;margin:12px 0}li{margin:4px 0}</style></head><body>
+<h1>panel de zuri ✦</h1>
+<div id="login"><input id="pw" type="password" placeholder="contraseña"> <button onclick="go()">entrar</button><p id="err"></p></div>
+<div id="panel" hidden><div class="n" id="tot">0</div><div>confirmados</div>
+<div class="col"><b>✅ Van (<span id="cy"></span>)</b><ul id="yes"></ul></div>
+<div class="col"><b>❌ No pueden (<span id="cn"></span>)</b><ul id="no"></ul></div></div>
+<script>
+async function go(){const r=await fetch('/api/admin/rsvps',{headers:{'x-admin-password':pw.value}});
+if(!r.ok){err.textContent='contraseña incorrecta';return}
+const d=await r.json();login.hidden=true;panel.hidden=false;tot.textContent=d.yes.length;cy.textContent=d.yes.length;cn.textContent=d.no.length;
+const f=(el,a)=>el.replaceChildren(...a.map(n=>Object.assign(document.createElement('li'),{textContent:n})));f(yes,d.yes);f(no,d.no)}
+pw.addEventListener('keydown',e=>e.key==='Enter'&&go())
+</script></body></html>
