@@ -25,8 +25,14 @@ input{width:100%;padding:14px 16px;border-radius:16px;border:1px solid #ffffff2a
 .m{color:var(--mut);font-size:14px}ol{padding-left:24px;margin:0}li{padding:6px 0;font-size:17px}
 .fb{text-align:center;padding:10px 0}.fb .lab{font-size:30px;font-weight:800;color:var(--peach)}.fb .n{font-family:Caveat;font-size:34px;color:var(--rose)}
 .fb.bad .lab{color:var(--mut)}
+.pop{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:20;padding:20px}
+.pop.hide{display:none}
+.pop div{background:var(--card);border:1px solid var(--peach);border-radius:24px;padding:28px 24px;text-align:center;max-width:340px;box-shadow:0 0 40px #ffb68a33}
+.pop h3{font-size:26px;margin:0 0 8px}
+.pop p{color:var(--mut);margin:0 0 16px}
 </style></head><body>
 <div class="lights" id="lights"></div>
+<div class="pop hide" id="pop"><div><h3 id="pt"></h3><p id="pm"></p><button class="btn fill" onclick="$('pop').classList.add('hide')">listo</button></div></div>
 <main>
 <div class="photo"><img src="zuri.jpg" alt="Zuri"></div>
 <h1>zuri cumple <b>17</b></h1>
@@ -57,15 +63,21 @@ input{width:100%;padding:14px 16px;border-radius:16px;border:1px solid #ffffff2a
 <script>
 const $=id=>document.getElementById(id),post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
 $('lights').innerHTML='<i></i>'.repeat(15);
-const Q=['Se corta la luz en el after: ¿qué objeto te salva la noche?','Inventá el nombre de un trago y decí qué lleva','La excusa más creativa para irte temprano de un after'],T=30;
+const Q=['si me arrestaran, por qué sería', 'que objeto te llevarias a una isla desierta?', 'decí una excusa para cancelar un plan'],T=30;
 let i=0,run='',tm,left=T,last=null,busy=false;
 $('rname').value=$('gname').value=localStorage.getItem('nombre')||'';
 function unlock(){$('game').classList.remove('hide');$('rank').classList.remove('hide');load()}
 if(localStorage.getItem('rsvp'))unlock();
 async function rsvp(s){const n=$('rname').value.trim();if(!n){$('rmsg').textContent='decinos tu nombre.';return}
- const r=await post('/api/rsvp',{name:n,status:s});if(!r.ok){$('rmsg').textContent='no se pudo guardar, probá de nuevo.';return}
- localStorage.setItem('nombre',n);localStorage.setItem('rsvp',s);$('gname').value=n;
- $('rmsg').textContent=s==='yes'?'anotado, nos vemos el 12.':'gracias por avisar.';unlock()}
+ const bs=document.querySelectorAll('#rname ~ .btn');bs.forEach(b=>b.disabled=true);
+ try{const r=await post('/api/rsvp',{name:n,status:s});if(!r.ok)throw 0;
+  localStorage.setItem('nombre',n);localStorage.setItem('rsvp',s);$('gname').value=n;
+  $('pt').textContent=s==='yes'?'¡confirmado!':'respuesta enviada';
+  $('pm').textContent=s==='yes'?`te esperamos el 12, ${n}.`:`gracias por avisar, ${n}.`;
+  $('pop').classList.remove('hide');
+  $('rmsg').textContent=s==='yes'?'tu respuesta: voy ✓':'tu respuesta: no llego ✓';unlock()}
+ catch(e){$('rmsg').textContent='no se pudo guardar, probá de nuevo.'}
+ bs.forEach(b=>b.disabled=false)}
 function start(){const n=$('gname').value.trim();if(!n)return $('gname').focus();localStorage.setItem('nombre',n);
  run=(crypto.randomUUID?crypto.randomUUID():Date.now()+''+Math.random()).slice(0,40);i=0;$('intro').classList.add('hide');$('res').classList.add('hide');show()}
 function show(){$('fb').classList.add('hide');$('qbox').classList.remove('hide');$('qn').textContent=`${i+1} de 3`;$('qt').textContent=Q[i];$('ans').value='';$('ans').focus();$('send').disabled=false;busy=false;
