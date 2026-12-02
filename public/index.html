@@ -55,7 +55,7 @@ small.m{color:var(--mut)}ol{padding-left:24px;margin:0}li{padding:6px 0;font-siz
 <script>
 const $=id=>document.getElementById(id),post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
 $('lights').innerHTML='<i></i>'.repeat(16);
-const Q=['Se corta la luz en el after: ¿qué objeto te salva la noche?','Inventá el nombre de un trago y decí qué lleva','La excusa más creativa para irte temprano de un after'],T=30;
+const Q=['si me arrestaran, por qué sería', 'decí una excusa para cancelar un plan'],T=30;
 let i=0,A=[],tm,left=T;
 $('rname').value=$('gname').value=localStorage.getItem('nombre')||'';
 function unlock(){$('game').classList.remove('hide');$('rank').classList.remove('hide');load()}
