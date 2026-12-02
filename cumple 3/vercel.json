@@ -1,1 +1,0 @@
-{"rewrites":[{"source":"/api/(.*)","destination":"/api/index.js"},{"source":"/zuri","destination":"/zuri.html"}]}
