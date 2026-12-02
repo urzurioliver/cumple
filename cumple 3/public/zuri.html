@@ -1,0 +1,21 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>zuri · panel</title>
+<style>body{font-family:system-ui;background:#130c0e;color:#f6ebe0;margin:0;padding:24px;max-width:520px;margin:auto}h1{color:#ffb68a}h3{margin:22px 0 6px}input,button{font:inherit;padding:10px 14px;border-radius:12px;border:1px solid #ffb68a;background:#1d1316;color:#f6ebe0}button{background:#ffb68a;color:#2a120a;font-weight:700;cursor:pointer}.n{font-size:56px;font-weight:800;color:#ffb68a}.col{background:#1d1316;border:1px solid #ffffff14;border-radius:16px;padding:14px;margin:12px 0}li{margin:4px 0}.p{color:#ffb68a;font-weight:700}.q{color:#b3a090;font-size:13px}.run{border-top:1px solid #ffffff14;padding:8px 0}</style></head><body>
+<h1>panel de zuri</h1>
+<div id="login"><input id="pw" type="password" placeholder="contraseña"> <button onclick="go()">entrar</button><p id="err"></p></div>
+<div id="panel" hidden><div class="n" id="tot">0</div><div>confirmados</div>
+<div class="col"><b>Van (<span id="cy"></span>)</b><ul id="yes"></ul></div>
+<div class="col"><b>No llegan (<span id="cn"></span>)</b><ul id="no"></ul></div>
+<h3>Respuestas del Krillion</h3><div class="col" id="plays"></div></div>
+<script>
+const el=(t,txt,c)=>Object.assign(document.createElement(t),{textContent:txt,className:c||''});
+async function go(){const h={'x-admin-password':pw.value};const r=await fetch('/api/admin/rsvps',{headers:h});
+if(!r.ok){err.textContent='contraseña incorrecta';return}
+const d=await r.json();login.hidden=true;panel.hidden=false;tot.textContent=d.yes.length;cy.textContent=d.yes.length;cn.textContent=d.no.length;
+const f=(e,a)=>e.replaceChildren(...a.map(n=>el('li',n)));f(yes,d.yes);f(no,d.no);
+const p=await(await fetch('/api/admin/plays',{headers:h})).json(),runs={};
+p.plays.forEach(x=>(runs[x.run_id]=runs[x.run_id]||{name:x.name,a:[]}).a.push(x));
+plays.replaceChildren(...Object.values(runs).map(r=>{const w=el('div','','run');w.append(el('b',r.name));
+r.a.sort((a,b)=>a.qid-b.qid).forEach(x=>{const l=el('div','');l.append(el('div',p.questions[x.qid],'q'),document.createTextNode(`“${x.answer||'(sin respuesta)'}” `),el('span',`+${x.points} · ${x.label}`,'p'));w.append(l)});return w}));
+if(!p.plays.length)plays.textContent='Todavía no jugó nadie.'}
+pw.addEventListener('keydown',e=>e.key==='Enter'&&go())
+</script></body></html>

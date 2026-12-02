@@ -1,0 +1,85 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>zuri cumple 17</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--peach:#ffb68a;--rose:#ff8fa3;--bg:#130c0e;--card:#1d1316;--txt:#f6ebe0;--mut:#b3a090}
+*{box-sizing:border-box}body{margin:0;font-family:'Bricolage Grotesque',system-ui,sans-serif;color:var(--txt);background:radial-gradient(ellipse at 50% -5%,#4a2418 0,var(--bg) 62%) fixed;overflow-x:hidden}
+.lights{position:fixed;top:0;left:0;right:0;height:40px;display:flex;justify-content:space-around;z-index:5;pointer-events:none}
+.lights i{width:8px;height:8px;border-radius:50%;background:var(--peach);margin-top:8px;box-shadow:0 0 12px 4px #ffb68a77;animation:tw 3.2s infinite}
+.lights i:nth-child(odd){margin-top:20px;animation-delay:1.2s}.lights i:nth-child(3n){animation-delay:2.1s}
+@keyframes tw{50%{opacity:.25}}
+main{max-width:460px;margin:auto;padding:64px 20px 80px}
+.photo{width:68%;margin:0 auto;position:relative;transform:rotate(-2.5deg)}
+.photo:before{content:"";position:absolute;inset:-14% -14%;background:radial-gradient(circle,#ffb68a55,transparent 65%);filter:blur(18px)}
+.photo img{position:relative;width:100%;display:block;border-radius:999px 999px 18px 18px;border:3px solid #f6ebe0;box-shadow:0 14px 34px #000a}
+h1{font-weight:800;text-align:center;font-size:46px;margin:22px 0 2px;letter-spacing:-.03em;line-height:1}
+h1 b{color:var(--peach)}
+.sub{font-family:Caveat;font-size:26px;text-align:center;color:var(--rose);transform:rotate(-1.5deg);margin:2px 0 24px}
+.card{background:var(--card);border:1px solid #ffffff14;border-radius:24px;padding:22px;margin:16px 0}
+h2{font-weight:800;font-size:24px;margin:0 0 12px;letter-spacing:-.02em}
+.row{display:flex;gap:12px;padding:8px 0}.row small{color:var(--mut);display:block;font-size:14px}
+.btn{display:block;width:100%;margin:10px 0;padding:14px;border-radius:999px;border:1.5px solid var(--peach);background:transparent;color:var(--peach);font:600 16px 'Bricolage Grotesque';cursor:pointer;text-align:center;text-decoration:none}
+.btn.fill{background:var(--peach);color:#2a120a}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.5}
+input{width:100%;padding:14px 16px;border-radius:16px;border:1px solid #ffffff2a;background:#130c0e;color:var(--txt);font:16px 'Bricolage Grotesque';margin:6px 0}
+.hide{display:none}.msg{margin-top:8px;color:var(--peach)}.q{font-size:23px;font-weight:600;margin:12px 0;line-height:1.2}
+.bar{height:4px;background:#ffffff18;border-radius:4px;overflow:hidden}.bar div{height:100%;background:var(--peach);width:100%;transition:width 1s linear}
+.m{color:var(--mut);font-size:14px}ol{padding-left:24px;margin:0}li{padding:6px 0;font-size:17px}
+.fb{text-align:center;padding:10px 0}.fb .lab{font-size:30px;font-weight:800;color:var(--peach)}.fb .n{font-family:Caveat;font-size:34px;color:var(--rose)}
+.fb.bad .lab{color:var(--mut)}
+</style></head><body>
+<div class="lights" id="lights"></div>
+<main>
+<div class="photo"><img src="zuri.jpg" alt="Zuri"></div>
+<h1>zuri cumple <b>17</b></h1>
+<div class="sub">after dinner · picada + tragos</div>
+
+<div class="card"><h2>el plan</h2>
+<div class="row"><div>🗓</div><div>sábado 12 de diciembre<small>de 22:30 a 2:00</small></div></div>
+<div class="row"><div>📍</div><div>el SUM de Nicaragua 5544</div></div>
+<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Nicaragua+5544+Buenos+Aires">cómo llegar</a></div>
+
+<div class="card"><h2>¿venís?</h2>
+<input id="rname" maxlength="30" placeholder="tu nombre">
+<button class="btn fill" onclick="rsvp('yes')">voy</button>
+<button class="btn" onclick="rsvp('no')">no llego</button>
+<div class="msg" id="rmsg"></div><div class="m">podés cambiar tu respuesta cuando quieras.</div></div>
+
+<div class="card hide" id="game"><h2>la más rara gana</h2>
+<div id="intro"><p class="m" style="font-size:16px">3 preguntas, 30 segundos cada una. Cuanto más inesperada tu respuesta, más puntos.</p>
+<input id="gname" maxlength="30" placeholder="tu nombre para el ranking">
+<button class="btn fill" onclick="start()">jugar</button></div>
+<div id="qbox" class="hide"><div class="bar"><div id="bar"></div></div><div class="m" id="qn" style="margin-top:8px"></div><div class="q" id="qt"></div>
+<input id="ans" maxlength="80" placeholder="tu respuesta"><button class="btn fill" id="send" onclick="send()">enviar</button></div>
+<div id="fb" class="hide"></div>
+<div id="res" class="hide"></div></div>
+
+<div class="card hide" id="rank"><h2>ranking</h2><ol id="list"></ol></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+$('lights').innerHTML='<i></i>'.repeat(15);
+const Q=['Se corta la luz en el after: ¿qué objeto te salva la noche?','Inventá el nombre de un trago y decí qué lleva','La excusa más creativa para irte temprano de un after'],T=30;
+let i=0,run='',tm,left=T,last=null,busy=false;
+$('rname').value=$('gname').value=localStorage.getItem('nombre')||'';
+function unlock(){$('game').classList.remove('hide');$('rank').classList.remove('hide');load()}
+if(localStorage.getItem('rsvp'))unlock();
+async function rsvp(s){const n=$('rname').value.trim();if(!n){$('rmsg').textContent='decinos tu nombre.';return}
+ const r=await post('/api/rsvp',{name:n,status:s});if(!r.ok){$('rmsg').textContent='no se pudo guardar, probá de nuevo.';return}
+ localStorage.setItem('nombre',n);localStorage.setItem('rsvp',s);$('gname').value=n;
+ $('rmsg').textContent=s==='yes'?'anotado, nos vemos el 12.':'gracias por avisar.';unlock()}
+function start(){const n=$('gname').value.trim();if(!n)return $('gname').focus();localStorage.setItem('nombre',n);
+ run=(crypto.randomUUID?crypto.randomUUID():Date.now()+''+Math.random()).slice(0,40);i=0;$('intro').classList.add('hide');$('res').classList.add('hide');show()}
+function show(){$('fb').classList.add('hide');$('qbox').classList.remove('hide');$('qn').textContent=`${i+1} de 3`;$('qt').textContent=Q[i];$('ans').value='';$('ans').focus();$('send').disabled=false;busy=false;
+ clearInterval(tm);left=T;$('bar').style.transition='none';$('bar').style.width='100%';setTimeout(()=>{$('bar').style.transition='width 1s linear'},30);
+ tm=setInterval(()=>{left--;$('bar').style.width=left/T*100+'%';if(left<=0)send()},1000)}
+async function send(){if(busy)return;busy=true;clearInterval(tm);$('send').disabled=true;const a=$('ans').value.trim();
+ $('fb').innerHTML='<p class="m">el jurado está leyendo…</p>';$('fb').classList.remove('hide');$('qbox').classList.add('hide');
+ let d;try{const r=await post('/api/answer',{name:$('gname').value.trim(),run,qid:i,answer:a});if(!r.ok)throw 0;d=await r.json()}
+ catch(e){$('fb').innerHTML='<p>no se pudo puntuar.</p><button class="btn" onclick="show()">reintentar</button>';return}
+ last=d;const bad=d.points<30;
+ $('fb').innerHTML=`<div class="fb ${bad?'bad':''}"><div class="lab">${d.label}</div><div class="n">+${d.points} puntos</div></div><button class="btn fill" onclick="after()">${i<2?'seguir':'ver mi total'}</button>`;load()}
+function after(){if(++i<3)return show();$('fb').classList.add('hide');
+ $('res').innerHTML=`<div class="fb"><div class="m">tu total</div><div class="lab">${last.total}</div><div class="m">tu mejor: ${last.best}</div></div><button class="btn" onclick="start()">jugar de nuevo</button>`;$('res').classList.remove('hide');load()}
+async function load(){const r=await fetch('/api/ranking');if(!r.ok)return;const d=await r.json();
+ $('list').replaceChildren(...d.map(x=>Object.assign(document.createElement('li'),{textContent:`${x.name} — ${x.best}`})))}
+$('ans').addEventListener('keydown',e=>e.key==='Enter'&&send());
+</script></body></html>
